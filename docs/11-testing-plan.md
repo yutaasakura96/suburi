@@ -821,6 +821,10 @@ GitHub Actions, on every push and every pull request:
    advisory except GHSA-vfj7-8cjw-p6xm on `braces` `<=3.0.3` at high severity, until a patched
    `braces` ships (`06`, 2026-10-03)
 
+**The audit also runs on its own every Monday** on `develop` (`.github/workflows/audit.yml`), so an
+advisory published while nobody pushes fails a run that week rather than the next pull request (`06`,
+2026-12-12).
+
 Dependabot weekly (`03` §9). Better Auth, Drizzle and the OpenAI SDK are **not** auto-merged: they are
 pinned and upgraded deliberately, and the OpenAI SDK sits on the scoring path.
 
