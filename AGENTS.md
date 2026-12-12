@@ -78,6 +78,11 @@ drizzle-kit migrate                     apply, using DATABASE_URL_UNPOOLED
 
 **Signed-in screens, locally:** with `next dev` up and `.env.local` configured for local Postgres, run `npm run dev:session` for browser cookie steps or `.playwright/dev-session.json` (storageState); see `06`, 2026-09-25.
 
+**To verify a UI change before calling it done, use `npm run verify`** (`.claude/skills/verify-suburi/SKILL.md`):
+a production build on `localhost:3101` against a local `suburi_verify` database with the synthetic
+record, placeholder secrets, the mock S3 and no model. It keeps screenshots, ARIA snapshots and errors
+in `.verify/evidence/`, and refuses any database that isn't a local `suburi_verify`.
+
 Local Postgres is Docker Compose on `pgvector/pgvector:pg18`. Local uses the **same pinned model
 strings as production** — testing against a cheaper model makes local behaviour unrepresentative of
 the thing being measured.
