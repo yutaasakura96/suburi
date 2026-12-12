@@ -3,6 +3,36 @@
 Newest first. Every entry records what was chosen, why, and what was rejected.
 
 ---
+## Phase 6 — the audit gate, checked while the repository is quiet
+
+### [2026-12-12] A weekly audit on `develop`, because the gate broke for about seven weeks unseen
+
+Found by reading this repository's own fixes (agentic-setup's `correct` skill): a class counts once it
+has happened twice, and each is fixed at the highest level that holds.
+
+- **The class:** an advisory published while nobody pushes. `npm run audit:ci` runs only on push and
+  pull request (`11` §7), so the gate breaks on `develop` with nothing to say so, and the next pull
+  request inherits the failure. It happened for `next` and `esbuild` (#71, 2026-10-01), and again until
+  2026-12-12, from 2026-10-23 at the latest: seventeen advisories on `develop`, four critical, including
+  GHSA-965c-763c-88jm on `better-auth`, the sign-in path, published 2026-10-27. #148 found it, and #149
+  cleared it.
+- **Why Dependabot didn't:** its weekly version updates stopped at five open pull requests (#94–#98,
+  2026-10-06, still open), which is its default limit, and the repository's Dependabot alerts and
+  security updates are off.
+- **Decision:** `.github/workflows/audit.yml` runs `npm run audit:ci` on `develop` every Monday at
+  09:17 Japan time, and by hand (`workflow_dispatch`). A failed scheduled run notifies whoever last
+  changed its schedule line. It runs the same gate CI runs, so an accepted advisory stays accepted in
+  one place (`scripts/audit-gate.ts`). **Rejected:** a nightly run (an advisory is not hourly news,
+  and a weekly one matches Dependabot's cadence), and adding a schedule to `ci.yml` (it would rebuild
+  and rerun every suite each week to learn one thing).
+- **Verified:** `develop` as it stood before #149 (`83883ff^`) fails `audit:ci` with exactly those
+  advisories, and `develop` today passes. The workflow itself can only be run from the default branch,
+  so its first run is triggered by hand once this merges.
+- **Looked at and left:** answer-again takes lost or re-offered across a reload (#102 and three review
+  fixes, 2026-10-08) and the History page's refresh (five review fixes, 2026-10-06) were each fixed in
+  their feature and have not recurred; no development has happened since 2026-10-17.
+
+---
 ## Phase 6 — after English help: company research, the story bank, production and the loose ends
 
 Settled 2026-10-16. A scout read what is left of v1 against the docs and the code and wrote one

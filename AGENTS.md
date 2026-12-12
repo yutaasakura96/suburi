@@ -44,6 +44,14 @@ rather than implement it.
 `docs/11-testing-plan.md` §3. A ticket that needs one of these relaxed is a ticket that edits those
 three documents first.
 
+**What enforces each rule** (kept by `correct`: when a correction repeats, add it here and enforce it
+at the highest level that holds; drop a row once its mistake cannot happen):
+
+| Rule | Enforced by |
+| --- | --- |
+| The eight invariants above | the tests in `docs/11-testing-plan.md` §3, and the schema and API limits in `04` §6 and `07` §6 |
+| No high or critical advisory on `develop` | `npm run audit:ci` in `ci.yml`, and every Monday on `develop` in `.github/workflows/audit.yml` |
+
 ## Branches and databases, one-to-one
 
 `main` → Vercel production → Neon `main`. `develop` → a stable Vercel URL → Neon `develop`, seeded
