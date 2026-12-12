@@ -35,7 +35,9 @@ export default defineConfig([
     // at build; the browser has no environment to read. The measurement and ear-check scripts need
     // the OpenAI key and nothing else of the app's configuration, and run where no database is.
     // measure-page-latency.mts runs the dev:session guard first, takes its three knobs from the
-    // environment, and builds the environment the server it starts boots with.
+    // environment, and builds the environment the server it starts boots with. verify.mts does the
+    // same as playwright.config.ts: it builds the placeholder environment its server boots with, and
+    // strips .env.local's values from it.
     files: [
       "scripts/measure-page-latency.mts",
       "scripts/measure-round-latency.mts",
@@ -50,6 +52,7 @@ export default defineConfig([
       "scripts/dev-session.mts",
       "scripts/dev-session-guard.test.ts",
       "e2e/dev-session.spec.ts",
+      "scripts/verify.mts",
     ],
     rules: { "no-restricted-properties": "off" },
   },

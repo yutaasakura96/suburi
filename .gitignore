@@ -45,3 +45,7 @@ Thumbs.db
 
 # pdf.js CMaps, copied from node_modules by scripts/copy-pdfjs-assets.mjs
 public/pdfjs/
+
+# `npm run verify` state: the server pid and log, a session token for suburi_verify,
+# and evidence (screenshots, ARIA snapshots, reports) from invented data only.
+.verify/

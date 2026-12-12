@@ -23,6 +23,7 @@
     "db:seed:develop": "node --env-file-if-exists=.env scripts/seed-develop.mts",
     "questions:translate": "node --env-file-if-exists=.env scripts/translate-questions.mts",
     "dev:session": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/resolve-ts.mts scripts/dev-session.mts",
+    "verify": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/resolve-ts.mts scripts/verify.mts",
     "fixtures:import": "node scripts/make-import-fixtures.mts",
     "ear-check": "node --env-file-if-exists=.env.local --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --import ./scripts/resolve-ts.mts scripts/ear-check.mts"
   },
