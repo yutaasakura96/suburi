@@ -1,0 +1,33 @@
+# The audit gate on `develop` once a week, not only when someone pushes (docs/06, 2026-12-12).
+#
+# `ci.yml` runs `npm run audit:ci` on push and pull request. With the repository quiet, a new
+# advisory breaks the gate unseen: from 2026-10-23 at the latest until 2026-12-12, `develop` failed
+# it on seventeen advisories, four critical (one in better-auth), and only a pull request found out.
+# GitHub notifies whoever last changed the schedule line below when a scheduled run fails.
+# Scheduled runs use the default branch, `develop`.
+#
+# Only the audit: no database, no placeholders, no build. `npm ci` because the gate's parser
+# (scripts/audit-gate.ts) imports zod; `npm audit` itself reads the lockfile.
+name: Weekly audit
+
+on:
+  schedule:
+    # Mondays 09:17 in Japan (00:17 UTC), off the top of the hour.
+    - cron: "17 0 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - name: Audit
+        run: npm run audit:ci
